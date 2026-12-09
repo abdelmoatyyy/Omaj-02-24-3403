@@ -1,0 +1,41 @@
+{
+  "models": [
+    "XLM-R large",
+    "mDeBERTa base"
+  ],
+  "incomplete": {},
+  "weights": {
+    "XLM-R large": 1,
+    "mDeBERTa base": 1
+  },
+  "neg_offset": 1.0,
+  "cv_mean_f1": 0.8123610023244763,
+  "dev_mean_f1": 0.8104189479683108,
+  "dev": {
+    "English": {
+      "Weighted F1": 0.8429345334156066,
+      "SoftCons": 0.9025270758122743,
+      "HardCons": 0.8664259927797834
+    },
+    "Spanish": {
+      "Weighted F1": 0.8238632413022248,
+      "SoftCons": 0.924187725631769,
+      "HardCons": 0.855595667870036
+    },
+    "Basque": {
+      "Weighted F1": 0.7973278609201465,
+      "SoftCons": 0.8916967509025271,
+      "HardCons": 0.8194945848375451
+    },
+    "Mixed": {
+      "Weighted F1": 0.7775501562352655,
+      "SoftCons": 0.8784596871239471,
+      "HardCons": 0.7984356197352587
+    }
+  },
+  "baselines_dev_mean_f1": {
+    "Random": 0.2602018250714145,
+    "Majority": 0.12869875222816402,
+    "TF-IDF": 0.5593915980863826
+  }
+}

@@ -1,0 +1,37 @@
+system,split,track,Weighted F1,SoftCons,HardCons
+XLM-R large,CV,English,0.8248,0.929,0.8604
+XLM-R large,CV,Spanish,0.8139,0.9384,0.8518
+XLM-R large,CV,Basque,0.7956,0.9353,0.8424
+XLM-R large,CV,Mixed,0.7649,0.9042,0.8011
+mDeBERTa base,CV,English,0.825,0.9314,0.8573
+mDeBERTa base,CV,Spanish,0.8117,0.9384,0.8448
+mDeBERTa base,CV,Basque,0.7776,0.915,0.8073
+mDeBERTa base,CV,Mixed,0.768,0.9089,0.8037
+Ensemble,CV,English,0.8261,0.9173,0.851
+Ensemble,CV,Spanish,0.8291,0.9337,0.8557
+Ensemble,CV,Basque,0.8119,0.9267,0.837
+Ensemble,CV,Mixed,0.7823,0.8979,0.8084
+Random,dev,English,0.2798,0.2022,0.0794
+Random,dev,Spanish,0.2623,0.1913,0.0614
+Random,dev,Basque,0.2559,0.1913,0.0578
+Random,dev,Mixed,0.2428,0.1727,0.0542
+Majority,dev,English,0.1287,0.0,0.0
+Majority,dev,Spanish,0.1287,0.0,0.0
+Majority,dev,Basque,0.1287,0.0,0.0
+Majority,dev,Mixed,0.1287,0.0,0.0
+TF-IDF,dev,English,0.5805,0.8087,0.5812
+TF-IDF,dev,Spanish,0.5547,0.7978,0.5848
+TF-IDF,dev,Basque,0.584,0.8087,0.6137
+TF-IDF,dev,Mixed,0.5183,0.7593,0.5223
+XLM-R large,dev,English,0.8368,0.9278,0.8664
+XLM-R large,dev,Spanish,0.8125,0.9314,0.8592
+XLM-R large,dev,Basque,0.7874,0.9097,0.8195
+XLM-R large,dev,Mixed,0.7572,0.8863,0.7966
+mDeBERTa base,dev,English,0.8395,0.9134,0.87
+mDeBERTa base,dev,Spanish,0.81,0.9061,0.8412
+mDeBERTa base,dev,Basque,0.7858,0.8917,0.8087
+mDeBERTa base,dev,Mixed,0.7701,0.8893,0.7972
+Ensemble,dev,English,0.8429,0.9025,0.8664
+Ensemble,dev,Spanish,0.8239,0.9242,0.8556
+Ensemble,dev,Basque,0.7973,0.8917,0.8195
+Ensemble,dev,Mixed,0.7776,0.8785,0.7984

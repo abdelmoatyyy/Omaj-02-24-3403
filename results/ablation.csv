@@ -1,0 +1,7 @@
+variant,CV Weighted F1,CV SoftCons,CV HardCons,CV NEG recall,dev Weighted F1,dev SoftCons,dev HardCons,dev NEG recall,dev Weighted F1 sd
+Full system,0.8124,0.9189,0.838,0.6374,0.8104,0.8992,0.835,0.6426,
+Without XLM-R large,0.7959,0.9214,0.8272,0.5953,0.8028,0.8985,0.8288,0.6268,
+Without mDeBERTa base,0.7983,0.9246,0.8372,0.5683,0.7985,0.9138,0.8354,0.5587,
+One input order instead of two,0.8065,0.8742,0.8081,0.6258,0.8054,0.8517,0.7998,0.6614,
+No NEG offset,0.8112,0.9289,0.8452,0.5993,0.8104,0.9093,0.843,0.6101,
+One fold model instead of five (mean of 5),,,,,0.799,0.8959,0.8247,0.6218,0.0076

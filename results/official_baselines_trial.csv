@@ -1,0 +1,9 @@
+Baseline,Track,Weighted F1,SoftCons,HardCons
+Majority,English,0.1498,0.0,0.0
+Majority,Spanish,0.1498,0.0,0.0
+Majority,Basque,0.1498,0.0,0.0
+Majority,Mixed,0.1498,0.0,0.0
+Random,English,0.2696,0.2083,0.0774
+Random,Spanish,0.2549,0.244,0.0952
+Random,Basque,0.2257,0.2054,0.0625
+Random,Mixed,0.2542,0.1855,0.0605

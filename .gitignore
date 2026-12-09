@@ -1,0 +1,8 @@
+SemEval-2027-Task-2-DiCo-NLI/
+work/
+test_data/
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store

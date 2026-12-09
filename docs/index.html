@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DiCo-NLI: swap two phrases and the answer must flip</title>
+<meta name="description" content="A multilingual system for SemEval-2027 Task 2: directional entailment between short phrases in English, Spanish and Basque.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 3 30 27H2z' fill='%2317305c'/><path d='M16 3v24H2z' fill='%23d4286e'/></svg>">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="main.js"></script>
+</head>
+<body>
+<a class="skip" href="#task">Skip to the text</a>
+
+<header class="hero" id="top">
+  <div class="stage" id="stage" aria-hidden="true"></div>
+  <div class="corner" data-label="0">Equivalence</div>
+  <div class="corner" data-label="1">Forward</div>
+  <div class="corner" data-label="2">Backward</div>
+  <div class="corner" data-label="3">Other</div>
+
+  <div class="intro">
+    <h1>Swap two phrases and the answer must flip.</h1>
+    <p>“A brown dog” implies “a dog”, but not the other way round. Our system for
+      <a href="https://inigolopezgazpio.net/SemEval-2027-Task-2-DiCo-NLI/">SemEval-2027 Task 2, DiCo-NLI</a>,
+      finds that direction in English, Spanish, Basque and across them.</p>
+    <p class="links"><a class="button" id="repo-link" href="#reproduce">See the code</a><a href="#results">Go to the results</a></p>
+  </div>
+
+  <div class="panel">
+    <div class="seg" role="group" aria-label="Language">
+      <button data-lang="English" aria-pressed="true">English</button><button data-lang="Spanish" aria-pressed="false">Spanish</button><button data-lang="Basque" aria-pressed="false">Basque</button>
+    </div>
+    <div class="seg" role="group" aria-label="How the model reads each pair">
+      <button data-view="given" aria-pressed="true">As written</button><button data-view="swapped" aria-pressed="false">Phrases swapped</button><button data-view="both" aria-pressed="false">Both combined</button>
+    </div>
+    <p class="caption" id="caption" aria-live="polite">Each point is a phrase pair.</p>
+    <ul class="key" aria-label="Colour shows the true label of the original pair">
+      <li data-label="0">Equivalence</li><li data-label="1">Forward</li><li data-label="2">Backward</li><li data-label="3">Other</li>
+    </ul>
+  </div>
+  <div class="tip" id="tip" hidden></div>
+</header>
+
+<main>
+<section id="task">
+  <h2>The task</h2>
+  <div class="split">
+    <div>
+      <p>Given two short phrases, name their relation: the same meaning, the first implies the second, the second implies the first, or anything else.</p>
+      <p>Every reversible pair is asked twice, once in each order. A good system must be right both times, so the task scores three things.</p>
+      <dl class="metrics">
+        <dt>Weighted F1</dt><dd>How often the four labels are right.</dd>
+        <dt>SoftCons</dt><dd>How often the two answers for a pair agree with each other.</dd>
+        <dt>HardCons</dt><dd>How often both answers are right.</dd>
+      </dl>
+    </div>
+    <div class="flip-wrap">
+      <button class="flip" id="flip" aria-label="Swap the two phrases">
+        <span class="face front"><span class="phrase">a brown dog</span><span class="rel" style="--c:var(--fwd)">Forward: the first implies the second</span><span class="phrase">a dog</span></span>
+        <span class="face back"><span class="phrase">a dog</span><span class="rel" style="--c:var(--bwd)">Backward: the second implies the first</span><span class="phrase">a brown dog</span></span>
+      </button>
+      <p class="hint">Press the card to swap the phrases.</p>
+    </div>
+  </div>
+</section>
+
+<section id="system">
+  <h2>How the system works</h2>
+  <ol class="steps">
+    <li><h3>Learn from all languages at once</h3><p>The four tracks contain the same 1,760 training pairs. We train each model on all of them together, including pairs whose phrases are in different languages.</p></li>
+    <li><h3>Show every pair in both directions</h3><p>Each training step contains the pair and its reverse, with the label reversed too. Forward becomes backward, equivalence stays.</p></li>
+    <li><h3>Read both orders, then decide</h3><p>At prediction time the model reads the pair twice, with the phrases swapped the second time. We add the two readings, average the models, and shift the score of “other” by one value for all tracks.</p></li>
+  </ol>
+  <p id="status"></p>
+</section>
+
+<section id="results">
+  <h2>Results on the development set</h2>
+  <p>Weighted F1 by track. Weights and settings were chosen on the training data only.</p>
+  <div id="chart" class="chart"></div>
+  <div class="scroll"><table id="final-table"></table></div>
+  <p class="note">The interval is a 95% bootstrap over phrase pairs. Test results will be added after the official evaluation in January 2027.</p>
+</section>
+
+<section id="ablation">
+  <h2>What each choice adds</h2>
+  <p>Each row changes one thing in the full system. Scores are means over the four tracks on the development set.</p>
+  <div class="scroll"><table id="ablation-table"></table></div>
+  <p id="ablation-text"></p>
+  <h3 class="sub">Training choices</h3>
+  <p>XLM-R large trained with exactly one change, read in both orders, without the NEG offset.</p>
+  <div class="scroll"><table id="training-table"></table></div>
+  <h3 class="sub">Seeds</h3>
+  <p>The two-encoder ensemble trained with different random seeds.</p>
+  <div class="scroll"><table id="seed-table"></table></div>
+</section>
+
+<section id="errors">
+  <h2>Where it fails</h2>
+  <p id="error-text"></p>
+  <div class="split">
+    <div><h3>Weighted F1 by language pair</h3><div id="langs"></div></div>
+    <div><h3>Pairs that fail in all three languages</h3><ul id="examples" class="examples"></ul></div>
+  </div>
+</section>
+
+<section id="reproduce">
+  <h2>Reproduce it</h2>
+  <p>The saved predictions of every model are in the repository, so all the numbers on this page can be rebuilt without a GPU.</p>
+<pre><code><span id="clone">git clone &lt;this repository&gt;
+cd &lt;repository folder&gt;</span>
+bash reproduce.sh</code></pre>
+  <p>The script ends with <code>REPRODUCED</code> when every score matches. The README explains how to retrain the models.</p>
+</section>
+</main>
+
+<footer>
+  <p>Course project for SemEval-2027. Data and scorer by the <a href="https://github.com/ilopezgazpio/SemEval-2027-Task-2-DiCo-NLI">DiCo-NLI organisers</a> (HiTZ, University of the Basque Country). The phrases shown here are from their public development set.</p>
+  <p>We used Claude, an AI assistant, to help write the code and this page. The README has the full declaration.</p>
+</footer>
+<noscript><p class="note">This page needs JavaScript for the 3D view and the tables. All results are also in the README.</p></noscript>
+</body>
+</html>

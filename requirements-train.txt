@@ -1,0 +1,8 @@
+# Needed only to retrain the models (NVIDIA GPU). Install after requirements.txt.
+# These are the versions of our Kaggle runs (2x Tesla T4, Python 3.13).
+torch==2.11.0
+transformers==5.27.0
+accelerate==1.16.0
+huggingface_hub==2.6.0
+sentencepiece==0.2.3
+protobuf==7.36.1

@@ -1,0 +1,5 @@
+error type,English,Spanish,Basque,Mixed
+"true NEG, predicted a relation",32,37,37,235
+"true relation, predicted NEG",54,42,60,404
+equivalence confused with entailment,18,36,38,254
+wrong direction (FWD and BWD swapped),2,2,2,12

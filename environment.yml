@@ -1,0 +1,10 @@
+# Conda alternative to requirements.txt (evaluation, CPU):
+#   conda env create -f environment.yml && conda activate dico-nli
+name: dico-nli
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - -r requirements.txt

@@ -1,0 +1,46 @@
+pair_id,text1,text2,label,predicted
+dico_phrasis_0000087,as his security adviser,as national security adviser,BACKWARD_ENTAILMENT,NEGATIVE_OTHER
+dico_phrasis_0000125,through green grass,in an overgrown green grassy field,BACKWARD_ENTAILMENT,NEGATIVE_OTHER
+dico_phrasis_0000141,at a pool,in front of a pool,BACKWARD_ENTAILMENT,NEGATIVE_OTHER
+dico_phrasis_0000198,a candy bar,a chocolate bar,BACKWARD_ENTAILMENT,NEGATIVE_OTHER
+dico_phrasis_0000375,to speak,to deliver statement,BACKWARD_ENTAILMENT,EQUIVALENCE
+dico_phrasis_0000432,with a big necklace,with a black top and a necklace,BACKWARD_ENTAILMENT,NEGATIVE_OTHER
+dico_phrasis_0000497,from the airport,of some runway,BACKWARD_ENTAILMENT,NEGATIVE_OTHER
+dico_phrasis_0000499,inside and black and white furry enclosure,"inside a cow-schemed , fur-covered dome",BACKWARD_ENTAILMENT,NEGATIVE_OTHER
+dico_phrasis_0000616,of a television screen,The wall-mounted flat-screen TV,BACKWARD_ENTAILMENT,NEGATIVE_OTHER
+dico_phrasis_0000711,to pay off,of bribing,EQUIVALENCE,NEGATIVE_OTHER
+dico_phrasis_0000811,at a shoreline,on a beach,EQUIVALENCE,NEGATIVE_OTHER
+dico_phrasis_0000817,on a rocky seashore,on rocks next to water,EQUIVALENCE,FORWARD_ENTAILMENT
+dico_phrasis_0000846,about to catch,before catching,EQUIVALENCE,NEGATIVE_OTHER
+dico_phrasis_0000942,the United States' eastern seaboard,East Coast,EQUIVALENCE,FORWARD_ENTAILMENT
+dico_phrasis_0000979,to pro-Morsi protests,after pro-Morsi protest,EQUIVALENCE,NEGATIVE_OTHER
+dico_phrasis_0000982,in Belgian coach crash,in Belgian bus crash,EQUIVALENCE,NEGATIVE_OTHER
+dico_phrasis_0001103,A orange and white cat,A ginger and white cat,EQUIVALENCE,NEGATIVE_OTHER
+dico_phrasis_0001136,along a city path,on the street,EQUIVALENCE,FORWARD_ENTAILMENT
+dico_phrasis_0001174,of used wooden building materials,of wooden debris,EQUIVALENCE,NEGATIVE_OTHER
+dico_phrasis_0001243,in a field of green grass,of grassy field,EQUIVALENCE,NEGATIVE_OTHER
+dico_phrasis_0001551,Saudis,Saudi Women,FORWARD_ENTAILMENT,BACKWARD_ENTAILMENT
+dico_phrasis_0001659,$ 30 billion oil link,$ 25bn oil link,FORWARD_ENTAILMENT,NEGATIVE_OTHER
+dico_phrasis_0001781,at the train station,at the station,FORWARD_ENTAILMENT,EQUIVALENCE
+dico_phrasis_0001940,having a meal,eat,FORWARD_ENTAILMENT,EQUIVALENCE
+dico_phrasis_0002188,to Cardinals,Vatican,NEGATIVE_OTHER,FORWARD_ENTAILMENT
+dico_phrasis_0002242,Opens,begins operation,NEGATIVE_OTHER,EQUIVALENCE
+dico_phrasis_0002244,two people,2,NEGATIVE_OTHER,EQUIVALENCE
+dico_phrasis_0002251,Muslim Brotherhood Supreme Guide,Muslim Brotherhood group,NEGATIVE_OTHER,FORWARD_ENTAILMENT
+dico_phrasis_0002314,with a dining room,with large sofas and a dining table,NEGATIVE_OTHER,BACKWARD_ENTAILMENT
+dico_phrasis_0002406,in Canada Oil Train Explosion,in Canada train crash,NEGATIVE_OTHER,FORWARD_ENTAILMENT
+dico_phrasis_0002436,over child,over daughter,NEGATIVE_OTHER,BACKWARD_ENTAILMENT
+dico_phrasis_0002463,'s integration,to join,NEGATIVE_OTHER,EQUIVALENCE
+dico_phrasis_0002487,Southern Italy Coach Crash,in Italy coach crash,NEGATIVE_OTHER,FORWARD_ENTAILMENT
+dico_phrasis_0002492,Super typhoon,Most powerful typhoon,NEGATIVE_OTHER,EQUIVALENCE
+dico_phrasis_0002493,Russia Pulled Back,of Russian Withdrawal,NEGATIVE_OTHER,BACKWARD_ENTAILMENT
+dico_phrasis_0002599,in the waves,on a medium wave,NEGATIVE_OTHER,BACKWARD_ENTAILMENT
+dico_phrasis_0002671,performs,to do,NEGATIVE_OTHER,EQUIVALENCE
+dico_phrasis_0002898,may be trapped,trapped,NEGATIVE_OTHER,EQUIVALENCE
+dico_phrasis_0002900,Australian senator,Australian lawmaker,NEGATIVE_OTHER,FORWARD_ENTAILMENT
+dico_phrasis_0002933,Nigeria lawmaker,Nigerian MP,NEGATIVE_OTHER,EQUIVALENCE
+dico_phrasis_0002959,at Tian ` anmen,At Tiananmen Square,NEGATIVE_OTHER,EQUIVALENCE
+dico_phrasis_0003051,in a fenced area,in a gated yard,NEGATIVE_OTHER,BACKWARD_ENTAILMENT
+dico_phrasis_0003178,a pony,a brown horse,NEGATIVE_OTHER,BACKWARD_ENTAILMENT
+dico_phrasis_0003200,in a top hat,with a top hat,NEGATIVE_OTHER,EQUIVALENCE
+dico_phrasis_0003241,one,as one,NEGATIVE_OTHER,BACKWARD_ENTAILMENT

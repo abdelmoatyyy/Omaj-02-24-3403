@@ -1,0 +1,6 @@
+Variant,CV Weighted F1,Dev Weighted F1,Dev SoftCons,Dev HardCons,Dev F1 English,Dev F1 Spanish,Dev F1 Basque,Dev F1 Mixed,Status
+XLM-R large as in the system,0.7998,0.7985,0.9138,0.8354,0.8368,0.8125,0.7874,0.7572,done
+Without NLI pre-training (plain XLM-R large),0.7501,0.7611,0.9099,0.8097,0.8051,0.7647,0.7589,0.7159,done
+Without the reversed copy of each pair,0.7908,0.7916,0.9213,0.8333,0.8385,0.8041,0.7657,0.7582,done
+Trained on English pairs only,0.7261,0.7383,0.8798,0.765,0.8381,0.7932,0.7201,0.6017,done
+NEG loss weight 1.0 instead of 0.5,0.7989,0.8007,0.9149,0.8353,0.8353,0.8195,0.783,0.7652,done
