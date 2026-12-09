@@ -24,7 +24,7 @@ a:hover{text-decoration-thickness:2px}
 .links{display:flex;flex-wrap:wrap;align-items:center;gap:1.25rem}
 .button{background:var(--ink);color:#fff;text-decoration:none;padding:.7rem 1.2rem;border-radius:.4rem;font-weight:600}
 .button:hover{background:#0d2145}
-.panel{position:absolute;left:var(--pad);bottom:clamp(1.25rem,4vh,3rem);width:min(33rem,42vw)}
+.panel{position:absolute;right:var(--pad);bottom:clamp(1.25rem,4vh,3rem);width:min(33rem,42vw)}
 .seg{display:inline-flex;background:#fff;border-radius:.5rem;padding:.2rem;margin:0 .5rem .6rem 0;box-shadow:0 0 0 1px var(--line)}
 .seg button{font:inherit;font-size:1rem;color:var(--ink);background:none;border:0;border-radius:.35rem;padding:.4rem .8rem;min-height:2.5rem;cursor:pointer}
 .seg button:hover{background:var(--mist)}.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
