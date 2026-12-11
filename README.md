@@ -47,7 +47,7 @@ This takes a few minutes on a CPU. It creates a virtual environment, downloads t
 
 ### Test set
 
-The official evaluation starts on 10 January 2027 and ends by 31 January. **TODO:** add the test scores and the CodaBench leaderboard result here.
+The official evaluation phase runs from 10 to 31 January 2027, after this project's deadline, so we report no test scores and no leaderboard rank. Test labels are hidden from participants. The development set, never used for training or for any choice, is our estimate of test performance. When the test phrases are released, the steps under [Test-phase submission](#test-phase-submission) produce the submission file in the official format.
 
 ### Comparison with baselines (dev, Weighted F1)
 
@@ -85,7 +85,7 @@ The organisers publish their official baselines on the trial data only. As publi
 | One model for all languages | The four tracks share their pairs, so each language adds views of the same meaning. The Mixed track needs cross-language pairs in training. | Training on English only costs 0.060 dev F1, and 0.155 on Mixed (training ablation). The largest effect we measured. |
 | Training on both directions | The task scores both orders of a pair, so the model should see both. | A small gain: 0.007 dev F1, consistency unchanged (training ablation). |
 | Reading both orders at prediction time | Forces the two answers for a pair to agree, which is what SoftCons and HardCons measure. | With one order, SoftCons drops by 0.047 and HardCons by 0.035: the largest effect on consistency. |
-| An ensemble of different models | XLM-R and mDeBERTa have different pre-training and make different errors. | Leaving out one model costs 0.008 to 0.012 dev F1 the ensemble. |
+| An ensemble of different models | XLM-R and mDeBERTa have different pre-training and make different errors. | Leaving out one model costs the ensemble 0.008 to 0.012 dev F1. |
 | Choices made on training folds only | Dev stays a fair estimate of test performance. | Mean cross-fitted CV F1 and mean dev F1 differ by 0.002. |
 
 ### Steps
@@ -248,7 +248,7 @@ Put the official test files (`dico_nli_test_track*.csv`) in `test_data/`. The mo
 
 ```bash
 .venv/bin/python -m src.train
-TEAM_NAME="..." CONTACT_EMAIL="..." .venv/bin/python -m src.evaluate      # writes submissions/submission_test.zip
+TEAM_NAME="omaj-02-24-3403" CONTACT_EMAIL="..." .venv/bin/python -m src.evaluate      # writes submissions/submission_test.zip
 ```
 
 ### After new runs
@@ -283,11 +283,14 @@ docs/                    project page (GitHub Pages)
 
 ## Team and contributions
 
-**TODO:** fill in every team member. The course rules require contributions to experiments, optimisation or model creation.
+Team **omaj-02-24-3403**: Malak Alaaeldin, Ola Omara, Jana Wael and Ahmed Temraz (Faculty of Computers and Data Science, Alexandria University). **All four members contributed equally**: each owned one component of the system with its experiments and ablation, and a matching share of the analysis and the paper.
 
-| Member | Code | Experiments | Analysis | Writing |
+| Member | Code and models | Experiments | Analysis | Writing (paper sections) |
 |---|---|---|---|---|
-| TODO | TODO | TODO | TODO | TODO |
+| Malak Alaaeldin | joint multilingual training (language views), two-direction loss | training ablations: English-only, without the reversed copy | error analysis by language pair | Introduction, System Description |
+| Ola Omara | two-order decoding, cross-fitted ensemble (encoder weights, NEG offset) | prediction-time ablation | error analysis by error type | Analysis and Discussion, Conclusion |
+| Jana Wael | mDeBERTa-v3 fine-tuning, NEG loss weight | training ablation: NEG weight 1.0; seed runs 14 and 15 | seed variation, bootstrap intervals | Results, Limitations |
+| Ahmed Temraz | XLM-R large fine-tuning, data pipeline and grouped folds | training ablation: without NLI pre-training; baselines | qualitative examples | Background and Related Work, Experimental Setup |
 
 ## Rules and limitations
 
@@ -302,7 +305,7 @@ docs/                    project page (GitHub Pages)
 
 ## Use of AI assistants
 
-We used Claude (Anthropic) to help write and debug the code, design and analyse experiments, and write this README and the project page. The models were trained by us on Kaggle. Claude was not used to label data or to produce predictions. The team is responsible for all the content. **TODO:** check that this is complete for every member and tool.
+We used Claude (Anthropic) to help write and debug the code, design and analyse experiments, and write this README and the project page. The models were trained by us on Kaggle. Claude was not used to label data or to produce predictions. The team is responsible for all the content. All four members confirmed this statement covers their use of AI tools.
 
 ## External resources
 
